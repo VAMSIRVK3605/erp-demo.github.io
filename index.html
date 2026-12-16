@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pharma ERP Platform – Demo</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark;
+--bg:#f2f5f7;--pn:#fff;--ink:#14222b;--mut:#5b6a75;--ln:#dce3e8;--br:#0b4f5c;--ac:#13808e;--sb:#0c2a33;--ok:#17703f;--okb:#e2f3e9;--wn:#9a5a06;--wnb:#fdf0d8;--bd:#b0291c;--bdb:#fbe5e2;--in:#1d5fa8;--inb:#e3eefa;--b1:#13808e;--b2:#c9a227}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e171c;--pn:#16232a;--ink:#e4edf1;--mut:#97a8b2;--ln:#263741;--br:#5cc0cd;--ac:#5cc0cd;--sb:#091a20;--ok:#6fd49a;--okb:#143324;--wn:#f0b45a;--wnb:#3a2b10;--bd:#ff8f84;--bdb:#3b1a17;--in:#7db4ee;--inb:#16283c;--b1:#5cc0cd;--b2:#d9b84a}}
+:root[data-theme=dark]{--bg:#0e171c;--pn:#16232a;--ink:#e4edf1;--mut:#97a8b2;--ln:#263741;--br:#5cc0cd;--ac:#5cc0cd;--sb:#091a20;--ok:#6fd49a;--okb:#143324;--wn:#f0b45a;--wnb:#3a2b10;--bd:#ff8f84;--bdb:#3b1a17;--in:#7db4ee;--inb:#16283c;--b1:#5cc0cd;--b2:#d9b84a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif}
+.app{display:grid;grid-template-columns:224px 1fr;min-height:100vh}
+aside{background:var(--sb);color:#cfe3e8;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:10px;align-items:center;padding:4px 10px 18px;color:#fff;font-size:17px;font-weight:600}
+.logo i{width:26px;height:26px;border-radius:6px;background:linear-gradient(135deg,#13808e,#5cc0cd);display:block}
+.logo small{display:block;font-size:11px;font-weight:400;color:#8fb0b9}
+nav a{display:block;padding:8px 12px;border-radius:6px;color:#b9d2d8;text-decoration:none;margin:1px 0;border-left:3px solid transparent}
+nav a:hover{background:#ffffff14}nav a.on{background:#ffffff1f;color:#fff;border-left-color:#5cc0cd}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;padding:14px 24px;background:var(--pn);border-bottom:1px solid var(--ln);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header h1{font-size:18px;margin:0;flex:1}
+select,input{font:inherit;color:var(--ink);background:var(--pn);border:1px solid var(--ln);border-radius:6px;padding:7px 9px;min-width:0}
+main{padding:20px 24px 40px;max-width:1280px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.k,.card{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:14px 16px}
+.k b{display:block;font-size:22px;margin-top:4px;font-weight:600}.k span,.mut{color:var(--mut)}.k em{font-style:normal;font-size:12px;color:var(--mut)}
+.g2{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:14px}.card>.tw{margin:0 -16px -14px}
+.tw{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:600;font-size:12px;color:var(--mut);padding:9px 12px;border-bottom:1px solid var(--ln);background:color-mix(in srgb,var(--bg) 60%,var(--pn));white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr:last-child td{border-bottom:0}
+a{color:var(--br)}
+.chip{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:var(--okb);color:var(--ok)}.wn{background:var(--wnb);color:var(--wn)}.bd{background:var(--bdb);color:var(--bd)}.in{background:var(--inb);color:var(--in)}
+.b{font:inherit;font-weight:600;border:1px solid var(--br);background:var(--br);color:var(--pn);border-radius:6px;padding:7px 13px;cursor:pointer}
+.b.g{background:transparent;color:var(--br)}.b.s{padding:4px 10px;font-size:13px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.sp{flex:1}
+.pill{border:1px solid var(--ln);background:var(--pn);color:var(--ink);border-radius:16px;padding:4px 12px;cursor:pointer;font:inherit}.pill.on{background:var(--br);color:var(--pn);border-color:var(--br)}
+.meter{height:6px;background:var(--ln);border-radius:3px;min-width:80px}.meter i{display:block;height:100%;border-radius:3px;background:var(--ac)}
+.ch{width:100%;height:auto}.gl{stroke:var(--ln)}.ax{fill:var(--mut);font-size:11px}.ba{fill:var(--b1)}.bb{fill:var(--b2)}
+.lg{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-bottom:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+#m{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:20;padding:16px}#m[hidden]{display:none}
+.mb{background:var(--pn);border-radius:10px;padding:20px;width:min(480px,100%);max-height:90vh;overflow:auto}.mb h3{margin:0 0 12px}
+.mb label{display:block;margin-bottom:10px;color:var(--mut);font-size:12px}.mb label>*{display:block;width:100%;margin-top:3px;color:var(--ink);font-size:14px}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+#t{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#14222b;color:#fff;padding:10px 16px;border-radius:8px;z-index:30;max-width:90vw;box-shadow:0 6px 20px #0005}#t.e{background:#b0291c}#t[hidden]{display:none}
+.ft{margin-top:24px;color:var(--mut);font-size:12px}
+@media (max-width:860px){.app{grid-template-columns:1fr}aside{position:static;height:auto;padding:8px}nav{display:flex;overflow-x:auto}nav a{white-space:nowrap}.logo{display:none}.g2{grid-template-columns:1fr}main{padding:14px}header{padding:10px 14px;flex-wrap:wrap}}
+</style></head><body>
+<div class="app"><aside><div class="logo"><i></i><div>Pharma’s Platform<small>Commercial operations</small></div></div><nav id="nav"></nav></aside>
+<div><header><h1 id="h"></h1><label class="mut">View as <select id="role" aria-label="Switch user role"></select></label></header><main id="main"></main></div></div>
+<div id="m" hidden></div><div id="t" hidden role="status"></div>
+<script type="text/csv" id="products">sku,name,category,pack,ptr,gst
+DM-101,Paracetamol 500 mg tablets,Analgesic,10x10,3200,12
+DM-102,Amoxicillin 500 mg capsules,Antibiotic,10x10,8400,12
+DM-103,Azithromycin 500 mg tablets,Antibiotic,10x3,9600,12
+DM-104,Cetirizine 10 mg tablets,Antiallergic,10x10,2600,12
+DM-105,Pantoprazole 40 mg tablets,Gastro,10x10,5200,12
+DM-106,ORS sachets,Rehydration,25x1,1800,5
+DM-107,Metformin 500 mg tablets,Antidiabetic,10x10,2900,12
+DM-108,Ibuprofen 400 mg tablets,Analgesic,10x10,3400,12
+DM-109,Vitamin B complex capsules,Nutrition,10x10,4100,12
+DM-110,Cough syrup 100 ml,Respiratory,1x100 ml,6200,12
+DM-111,Povidone-iodine ointment,Topical,1x20 g,2200,12
+DM-112,Calcium and D3 tablets,Nutrition,10x10,4800,12
+</script>
+<script type="text/csv" id="partners">id,name,type,city,src,wh,credit,out
+C01,Capital Pharma C&F,C&F,Delhi,Plant – Kolkata,C&F – Delhi,20000000,6887956
+C02,Western Carry & Forward,C&F,Mumbai,Plant – Kolkata,C&F – Mumbai,20000000,10612567
+C03,Southern Pharma C&F,C&F,Chennai,Plant – Kolkata,C&F – Chennai,20000000,4709326
+D01,Sharma Pharma Distributors,Distributor,Delhi,C&F – Delhi,,6000000,3235633
+D02,Rao Medical Agencies,Distributor,Mumbai,C&F – Mumbai,,4000000,3073879
+D03,Gupta Drug House,Distributor,Chennai,C&F – Chennai,,6000000,5820000
+D04,Patel Healthcare Supplies,Distributor,Pune,C&F – Mumbai,,8000000,4398385
+D05,Iyer Pharma Traders,Distributor,Bengaluru,C&F – Chennai,,4000000,948468
+D06,Banerjee Medico,Distributor,Lucknow,C&F – Delhi,,4000000,2205299
+D07,Khan Distributors,Distributor,Hyderabad,C&F – Chennai,,8000000,1838028
+D08,Nair Pharma Hub,Distributor,Jaipur,C&F – Delhi,,4000000,1330596
+S01,City Medical Store,Stockist,Gurugram,C&F – Delhi,,1200000,660000
+S02,Lifeline Pharmacy,Stockist,Thane,C&F – Mumbai,,1800000,503828
+S03,Apex Medicos,Stockist,Coimbatore,C&F – Chennai,,800000,361186
+S04,Sai Drug Agency,Stockist,Noida,C&F – Delhi,,1800000,943940
+S05,Green Cross Stockist,Stockist,Nashik,C&F – Mumbai,,800000,434038
+S06,Metro Pharma,Stockist,Madurai,C&F – Chennai,,800000,428923
+S07,Care Plus Agency,Stockist,Ghaziabad,C&F – Delhi,,800000,487361
+S08,Vijay Medical Hall,Stockist,Pune,C&F – Mumbai,,1200000,314200
+S09,Orbit Pharma,Stockist,Vellore,C&F – Chennai,,1200000,651267
+S10,Sunrise Stockist,Stockist,Faridabad,C&F – Delhi,,800000,250178
+</script>
+<script type="text/csv" id="inv">loc,sku,batch,exp,qty
+Plant – Kolkata,DM-101,B26710,2027-08-10,4416
+Plant – Kolkata,DM-101,B26731,2027-07-06,1744
+C&F – Delhi,DM-101,B26550,2028-10-28,441
+C&F – Delhi,DM-101,B26751,2028-08-21,584
+C&F – Mumbai,DM-101,B26900,2027-11-03,369
+C&F – Chennai,DM-101,B26640,2028-10-21,471
+C&F – Chennai,DM-101,B26371,2028-08-04,194
+Plant – Kolkata,DM-102,B26660,2027-08-31,3212
+Plant – Kolkata,DM-102,B26971,2027-10-18,2901
+C&F – Delhi,DM-102,B26060,2028-07-07,199
+C&F – Delhi,DM-102,B26441,2028-03-19,478
+C&F – Mumbai,DM-102,B26120,2027-07-12,396
+C&F – Mumbai,DM-102,B26901,2028-08-30,186
+C&F – Chennai,DM-102,B26370,2028-08-01,515
+C&F – Chennai,DM-102,B26031,2028-04-22,592
+Plant – Kolkata,DM-103,B26220,2028-04-30,4002
+Plant – Kolkata,DM-103,B26641,2027-08-30,1741
+C&F – Delhi,DM-103,B26950,2027-09-12,373
+C&F – Delhi,DM-103,B26511,2028-06-13,628
+C&F – Mumbai,DM-103,B26710,2028-06-17,404
+C&F – Mumbai,DM-103,B26561,2027-09-20,683
+C&F – Chennai,DM-103,B26880,2028-05-04,509
+C&F – Chennai,DM-103,B26201,2027-12-25,204
+Plant – Kolkata,DM-104,B26200,2027-10-30,2450
+Plant – Kolkata,DM-104,B26021,2027-12-27,3486
+C&F – Mumbai,DM-104,B26190,2027-05-07,549
+C&F – Mumbai,DM-104,B26481,2028-10-31,699
+C&F – Chennai,DM-104,B26800,2028-10-11,175
+Plant – Kolkata,DM-105,B26880,2028-08-12,4768
+Plant – Kolkata,DM-105,B26511,2028-06-07,3134
+C&F – Delhi,DM-105,B26080,2028-06-16,315
+C&F – Delhi,DM-105,B26271,2027-07-10,571
+C&F – Mumbai,DM-105,B26140,2027-06-25,120
+C&F – Mumbai,DM-105,B26691,2027-10-04,223
+Plant – Kolkata,DM-106,B26100,2027-05-29,2351
+Plant – Kolkata,DM-106,B26201,2028-05-22,4098
+C&F – Delhi,DM-106,B26610,2028-05-09,245
+C&F – Delhi,DM-106,B26631,2027-08-29,597
+C&F – Mumbai,DM-106,B26190,2027-07-29,224
+C&F – Mumbai,DM-106,B26951,2028-04-17,391
+C&F – Chennai,DM-106,B26030,2028-10-12,330
+Plant – Kolkata,DM-107,B26470,2028-10-24,2100
+Plant – Kolkata,DM-107,B26981,2027-05-30,3663
+C&F – Delhi,DM-107,B26670,2028-01-25,495
+C&F – Chennai,DM-107,B26700,2028-10-29,634
+Plant – Kolkata,DM-108,B26820,2028-04-04,2413
+Plant – Kolkata,DM-108,B26311,2027-11-18,4851
+C&F – Delhi,DM-108,B26670,2027-11-23,624
+C&F – Mumbai,DM-108,B26360,2027-05-31,603
+C&F – Chennai,DM-108,B26930,2028-08-02,477
+C&F – Chennai,DM-108,B26111,2028-05-10,345
+Plant – Kolkata,DM-109,B26300,2027-08-15,3425
+Plant – Kolkata,DM-109,B26441,2027-11-20,2337
+C&F – Delhi,DM-109,B26840,2028-09-04,472
+C&F – Mumbai,DM-109,B26500,2027-09-02,324
+C&F – Chennai,DM-109,B26820,2028-07-20,460
+Plant – Kolkata,DM-110,B26930,2027-07-30,3121
+Plant – Kolkata,DM-110,B26521,2028-08-19,4544
+C&F – Mumbai,DM-110,B26040,2027-09-10,274
+C&F – Chennai,DM-110,B26790,2027-09-29,605
+C&F – Chennai,DM-110,B26201,2028-04-25,681
+Plant – Kolkata,DM-111,B26030,2027-09-14,1558
+Plant – Kolkata,DM-111,B26681,2027-08-16,4569
+C&F – Mumbai,DM-111,B26040,2027-12-05,377
+C&F – Chennai,DM-111,B26340,2028-03-31,677
+Plant – Kolkata,DM-112,B26170,2028-07-05,1749
+Plant – Kolkata,DM-112,B26591,2028-04-29,4213
+C&F – Delhi,DM-112,B26170,2028-09-27,664
+C&F – Delhi,DM-112,B26681,2027-10-05,642
+C&F – Mumbai,DM-112,B26780,2027-11-06,124
+C&F – Mumbai,DM-112,B26231,2027-10-03,264
+C&F – Chennai,DM-112,B26420,2027-07-05,650
+C&F – Delhi,DM-102,B26X0,2026-12-26,260
+C&F – Mumbai,DM-104,B26X1,2027-01-21,180
+C&F – Chennai,DM-107,B26X2,2027-02-12,220
+Plant – Kolkata,DM-110,B26X3,2027-02-27,900
+C&F – Delhi,DM-111,B26X4,2026-11-28,90
+</script>
+<script type="text/csv" id="orders">id,date,partner,loc,status,items
+SO-5001,2026-07-05,D05,C&F – Chennai,Delivered,DM-109:27
+SO-5002,2026-07-07,S10,C&F – Delhi,Delivered,DM-106:17
+SO-5003,2026-07-08,D02,C&F – Mumbai,Delivered,DM-102:38
+SO-5004,2026-07-09,D02,C&F – Mumbai,Delivered,DM-106:19
+SO-5005,2026-07-12,D04,C&F – Mumbai,Delivered,DM-106:62|DM-105:31
+SO-5006,2026-07-16,S02,C&F – Mumbai,Delivered,DM-104:17|DM-102:18|DM-101:8
+SO-5007,2026-07-17,S10,C&F – Delhi,Delivered,DM-104:13|DM-101:10
+SO-5008,2026-07-24,D02,C&F – Mumbai,Delivered,DM-102:20|DM-111:50|DM-108:64
+SO-5009,2026-07-24,D04,C&F – Mumbai,Delivered,DM-102:21
+SO-5010,2026-07-26,S04,C&F – Delhi,Delivered,DM-106:10|DM-107:15
+SO-5011,2026-07-28,C01,Plant – Kolkata,Delivered,DM-104:162|DM-109:214|DM-108:127
+SO-5012,2026-07-28,S07,C&F – Delhi,Delivered,DM-105:13|DM-110:5|DM-104:18
+SO-5013,2026-07-28,S02,C&F – Mumbai,Delivered,DM-109:20
+SO-5014,2026-07-28,D01,C&F – Delhi,Delivered,DM-105:28|DM-107:28
+SO-5015,2026-07-28,S06,C&F – Chennai,Delivered,DM-104:19
+SO-5016,2026-07-28,S09,C&F – Chennai,Delivered,DM-103:15
+SO-5017,2026-07-31,S10,C&F – Delhi,Delivered,DM-102:13|DM-108:5
+SO-5018,2026-07-31,S08,C&F – Mumbai,Delivered,DM-108:9
+SO-5019,2026-08-01,S03,C&F – Chennai,Delivered,DM-101:6|DM-108:20
+SO-5020,2026-08-02,D03,C&F – Chennai,Delivered,DM-101:15|DM-103:46
+SO-5021,2026-08-03,D08,C&F – Delhi,Delivered,DM-109:18
+SO-5022,2026-08-03,S02,C&F – Mumbai,Delivered,DM-109:17|DM-106:7|DM-103:6
+SO-5023,2026-08-05,S10,C&F – Delhi,Delivered,DM-105:18
+SO-5024,2026-08-05,D06,C&F – Delhi,Delivered,DM-108:40|DM-101:67|DM-102:48
+SO-5025,2026-08-05,C03,Plant – Kolkata,Delivered,DM-106:238
+SO-5026,2026-08-05,D01,C&F – Delhi,Delivered,DM-108:38
+SO-5027,2026-08-07,D04,C&F – Mumbai,Delivered,DM-102:27|DM-109:34
+SO-5028,2026-08-09,D03,C&F – Chennai,Delivered,DM-108:40
+SO-5029,2026-08-12,D06,C&F – Delhi,Delivered,DM-105:23|DM-101:17
+SO-5030,2026-08-12,S07,C&F – Delhi,Delivered,DM-102:11
+SO-5031,2026-08-12,D07,C&F – Chennai,Delivered,DM-104:23
+SO-5032,2026-08-12,S02,C&F – Mumbai,Delivered,DM-108:4|DM-103:19|DM-101:18
+SO-5033,2026-08-15,D08,C&F – Delhi,Delivered,DM-102:34|DM-112:48|DM-111:52
+SO-5034,2026-08-16,S02,C&F – Mumbai,Delivered,DM-108:20|DM-109:13|DM-107:10
+SO-5035,2026-08-18,D04,C&F – Mumbai,Delivered,DM-104:17|DM-108:59
+SO-5036,2026-08-18,S08,C&F – Mumbai,Delivered,DM-102:16
+SO-5037,2026-08-19,D05,C&F – Chennai,Delivered,DM-111:27|DM-107:15
+SO-5038,2026-08-21,S05,C&F – Mumbai,Delivered,DM-107:10|DM-109:16
+SO-5039,2026-08-23,S03,C&F – Chennai,Delivered,DM-112:17|DM-103:15
+SO-5040,2026-08-23,D03,C&F – Chennai,Delivered,DM-107:17
+SO-5041,2026-08-25,D08,C&F – Delhi,Delivered,DM-110:54
+SO-5042,2026-08-26,S01,C&F – Delhi,Delivered,DM-105:13
+SO-5043,2026-08-26,D08,C&F – Delhi,Delivered,DM-103:56
+SO-5044,2026-08-27,C03,Plant – Kolkata,Delivered,DM-112:258
+SO-5045,2026-08-30,C02,Plant – Kolkata,Delivered,DM-106:143|DM-108:127
+SO-5046,2026-09-02,D04,C&F – Mumbai,Delivered,DM-106:50
+SO-5047,2026-09-02,D06,C&F – Delhi,Delivered,DM-104:28|DM-107:15|DM-111:42
+SO-5048,2026-09-02,S01,C&F – Delhi,Delivered,DM-103:4|DM-112:5
+SO-5049,2026-09-03,D02,C&F – Mumbai,Delivered,DM-107:68
+SO-5050,2026-09-03,D04,C&F – Mumbai,Delivered,DM-110:67
+SO-5051,2026-09-07,D06,C&F – Delhi,Delivered,DM-103:15
+SO-5052,2026-09-08,S10,C&F – Delhi,Delivered,DM-112:8
+SO-5053,2026-09-08,D07,C&F – Chennai,Delivered,DM-105:62|DM-112:62
+SO-5054,2026-09-09,D07,C&F – Chennai,Delivered,DM-107:23|DM-105:17|DM-110:48
+SO-5055,2026-09-09,S08,C&F – Mumbai,Delivered,DM-105:5|DM-106:12
+SO-5056,2026-09-13,S03,C&F – Chennai,Delivered,DM-107:18
+SO-5057,2026-09-14,S05,C&F – Mumbai,Delivered,DM-105:6|DM-101:4
+SO-5058,2026-09-16,D02,C&F – Mumbai,Delivered,DM-105:33|DM-109:43|DM-104:47
+SO-5059,2026-09-16,S10,C&F – Delhi,Delivered,DM-104:18
+SO-5060,2026-09-17,S10,C&F – Delhi,Delivered,DM-101:15|DM-105:17
+SO-5061,2026-09-17,D08,C&F – Delhi,Delivered,DM-107:30|DM-105:42|DM-110:39
+SO-5062,2026-09-18,D05,C&F – Chennai,Delivered,DM-110:45|DM-103:18|DM-101:46
+SO-5063,2026-09-18,S02,C&F – Mumbai,Delivered,DM-111:12
+SO-5064,2026-09-18,C01,Plant – Kolkata,Delivered,DM-105:265|DM-106:162
+SO-5065,2026-09-18,C01,Plant – Kolkata,Delivered,DM-103:183|DM-110:181|DM-104:217
+SO-5066,2026-09-20,D03,C&F – Chennai,Delivered,DM-110:46
+SO-5067,2026-09-20,C02,Plant – Kolkata,Delivered,DM-102:112
+SO-5068,2026-09-21,S08,C&F – Mumbai,Delivered,DM-106:16|DM-102:16
+SO-5069,2026-09-22,S02,C&F – Mumbai,Delivered,DM-101:8|DM-109:9
+SO-5070,2026-09-24,S02,C&F – Mumbai,Delivered,DM-112:15
+SO-5071,2026-09-24,C01,Plant – Kolkata,Delivered,DM-106:207
+SO-5072,2026-09-25,D03,C&F – Chennai,Delivered,DM-102:47
+SO-5073,2026-09-25,D08,C&F – Delhi,Delivered,DM-109:66|DM-112:45
+SO-5074,2026-09-26,S03,C&F – Chennai,Delivered,DM-101:5|DM-105:4
+SO-5075,2026-09-27,D02,C&F – Mumbai,Delivered,DM-101:38|DM-105:36
+SO-5076,2026-09-29,S06,C&F – Chennai,Delivered,DM-103:20|DM-109:19
+SO-5077,2026-09-29,S10,C&F – Delhi,Delivered,DM-111:13|DM-104:19
+SO-5078,2026-09-29,D03,C&F – Chennai,Delivered,DM-110:15
+SO-5079,2026-09-30,D01,C&F – Delhi,Delivered,DM-103:20|DM-101:57
+SO-5080,2026-10-01,D05,C&F – Chennai,Delivered,DM-108:29
+SO-5081,2026-10-02,D07,C&F – Chennai,Delivered,DM-109:27|DM-105:68|DM-112:43
+SO-5082,2026-10-02,S02,C&F – Mumbai,Delivered,DM-101:6|DM-102:8|DM-105:16
+SO-5083,2026-10-02,D03,C&F – Chennai,Delivered,DM-104:30
+SO-5084,2026-10-03,D06,C&F – Delhi,Delivered,DM-109:56|DM-104:44|DM-102:17
+SO-5085,2026-10-04,D01,C&F – Delhi,Delivered,DM-105:27|DM-110:16
+SO-5086,2026-10-05,D07,C&F – Chennai,Delivered,DM-104:60|DM-101:56|DM-107:34
+SO-5087,2026-10-05,D06,C&F – Delhi,Delivered,DM-109:64|DM-111:68|DM-102:33
+SO-5088,2026-10-08,S01,C&F – Delhi,Delivered,DM-107:5|DM-111:8
+SO-5089,2026-10-09,S01,C&F – Delhi,Delivered,DM-105:7
+SO-5090,2026-10-10,D07,C&F – Chennai,Delivered,DM-105:30
+SO-5091,2026-10-12,D02,C&F – Mumbai,Delivered,DM-108:43|DM-109:36|DM-104:63
+SO-5092,2026-10-13,D03,C&F – Chennai,Delivered,DM-112:56
+SO-5093,2026-10-15,S01,C&F – Delhi,Delivered,DM-110:8
+SO-5094,2026-10-15,D06,C&F – Delhi,Delivered,DM-103:45|DM-101:35
+SO-5095,2026-10-16,C03,Plant – Kolkata,Delivered,DM-111:207|DM-112:120
+SO-5096,2026-10-16,S09,C&F – Chennai,Delivered,DM-106:4|DM-108:17
+SO-5097,2026-10-16,S10,C&F – Delhi,Delivered,DM-109:5
+SO-5098,2026-10-17,D08,C&F – Delhi,Delivered,DM-107:66|DM-101:63
+SO-5099,2026-10-20,D08,C&F – Delhi,Delivered,DM-110:64|DM-105:64
+SO-5100,2026-10-23,S10,C&F – Delhi,Delivered,DM-104:20|DM-103:18
+SO-5101,2026-10-24,S03,C&F – Chennai,Delivered,DM-104:10|DM-110:19|DM-107:9
+SO-5102,2026-10-25,D06,C&F – Delhi,Delivered,DM-107:19
+SO-5103,2026-10-26,S03,C&F – Chennai,Delivered,DM-109:16|DM-102:12|DM-103:17
+SO-5104,2026-10-27,S02,C&F – Mumbai,Delivered,DM-105:17
+SO-5105,2026-10-28,D02,C&F – Mumbai,Delivered,DM-112:47
+SO-5106,2026-10-30,D07,C&F – Chennai,Delivered,DM-104:26|DM-112:36|DM-102:50
+SO-5107,2026-11-02,C02,Plant – Kolkata,Delivered,DM-110:109
+SO-5108,2026-11-02,D01,C&F – Delhi,Delivered,DM-107:20|DM-106:66
+SO-5109,2026-11-03,D02,C&F – Mumbai,Delivered,DM-108:19|DM-106:57
+SO-5110,2026-11-03,S09,C&F – Chennai,Delivered,DM-104:13|DM-107:17|DM-106:6
+SO-5111,2026-11-04,D05,C&F – Chennai,Delivered,DM-101:63|DM-106:36
+SO-5112,2026-11-04,S07,C&F – Delhi,Delivered,DM-112:4
+SO-5113,2026-11-06,S10,C&F – Delhi,Delivered,DM-102:6
+SO-5114,2026-11-06,S04,C&F – Delhi,Delivered,DM-105:5
+SO-5115,2026-11-07,S06,C&F – Chennai,Delivered,DM-112:16|DM-108:12
+SO-5116,2026-11-09,D04,C&F – Mumbai,Delivered,DM-104:33|DM-111:60|DM-108:48
+SO-5117,2026-11-10,S05,C&F – Mumbai,Delivered,DM-108:11|DM-103:9
+SO-5118,2026-11-11,S08,C&F – Mumbai,Delivered,DM-109:12|DM-102:6|DM-108:12
+SO-5119,2026-11-11,D01,C&F – Delhi,Delivered,DM-112:48
+SO-5120,2026-11-12,S03,C&F – Chennai,Delivered,DM-101:17|DM-103:6
+SO-5121,2026-11-13,S02,C&F – Mumbai,Delivered,DM-109:16|DM-103:14|DM-110:19
+SO-5122,2026-11-13,D04,C&F – Mumbai,Delivered,DM-102:41
+SO-5123,2026-11-16,D03,C&F – Chennai,Delivered,DM-105:60|DM-102:56|DM-103:57
+SO-5124,2026-11-19,D04,C&F – Mumbai,Delivered,DM-110:23|DM-106:58
+SO-5125,2026-11-19,D06,C&F – Delhi,Delivered,DM-108:61|DM-106:22
+SO-5126,2026-11-19,D07,C&F – Chennai,Delivered,DM-112:19
+SO-5127,2026-11-21,S09,C&F – Chennai,Delivered,DM-110:8
+SO-5128,2026-11-22,D07,C&F – Chennai,Dispatched,DM-111:49
+SO-5129,2026-11-22,S05,C&F – Mumbai,Delivered,DM-101:13
+SO-5130,2026-11-23,D05,C&F – Chennai,Delivered,DM-101:61|DM-110:56
+SO-5131,2026-11-24,D04,C&F – Mumbai,Delivered,DM-103:69|DM-107:58
+SO-5132,2026-11-24,D08,C&F – Delhi,Delivered,DM-103:22|DM-107:24|DM-106:30
+SO-5133,2026-11-26,D01,C&F – Delhi,Invoiced,DM-108:21|DM-102:65|DM-107:40
+SO-5134,2026-11-27,D07,C&F – Chennai,Dispatched,DM-106:47|DM-110:53
+SO-5135,2026-11-30,D07,C&F – Chennai,Invoiced,DM-109:33|DM-110:47
+SO-5136,2026-11-30,D04,C&F – Mumbai,Approved,DM-105:20
+SO-5137,2026-11-30,D08,C&F – Delhi,Approved,DM-112:20|DM-111:16|DM-104:17
+SO-5138,2026-12-02,S08,C&F – Mumbai,Submitted,DM-111:9|DM-106:13
+SO-5139,2026-12-03,S03,C&F – Chennai,Submitted,DM-110:10|DM-112:5|DM-106:15
+SO-5140,2026-12-04,D05,C&F – Chennai,Submitted,DM-102:32|DM-108:47
+</script>
+<script type="text/csv" id="pays">id,date,partner,amount,mode
+PM-4024,2026-11-25,D05,550000,UPI
+PM-4002,2026-11-23,C02,500000,NEFT
+PM-4027,2026-11-22,C01,250000,NEFT
+PM-4039,2026-11-22,C02,1800000,NEFT
+PM-4026,2026-11-21,D02,1650000,NEFT
+PM-4036,2026-11-19,S10,1850000,UPI
+PM-4041,2026-11-19,D01,100000,Cheque
+PM-4005,2026-11-17,S09,450000,NEFT
+PM-4034,2026-11-17,S10,550000,Cheque
+PM-4006,2026-10-31,S05,1000000,NEFT
+PM-4031,2026-10-30,D04,1250000,Cheque
+PM-4045,2026-10-20,S06,1050000,NEFT
+PM-4021,2026-10-19,S09,250000,UPI
+PM-4013,2026-10-18,S02,600000,Cheque
+PM-4043,2026-10-13,S06,2000000,Cheque
+PM-4060,2026-10-10,S02,1950000,NEFT
+PM-4007,2026-10-08,C03,1200000,Cheque
+PM-4055,2026-10-04,D04,600000,Cheque
+PM-4057,2026-10-03,S02,1800000,UPI
+PM-4033,2026-10-02,D02,1500000,NEFT
+PM-4008,2026-09-30,D03,1100000,Cheque
+PM-4050,2026-09-28,D05,200000,NEFT
+PM-4011,2026-09-27,S09,1700000,NEFT
+PM-4015,2026-09-27,D01,1750000,NEFT
+PM-4035,2026-09-25,S02,900000,NEFT
+PM-4009,2026-09-24,S04,550000,UPI
+PM-4014,2026-09-23,D08,1300000,NEFT
+PM-4053,2026-09-19,S10,750000,NEFT
+PM-4046,2026-09-18,S10,250000,Cheque
+PM-4003,2026-09-14,S06,350000,NEFT
+PM-4012,2026-09-13,S01,200000,NEFT
+PM-4056,2026-09-11,D04,1300000,UPI
+PM-4020,2026-09-10,C03,1500000,NEFT
+PM-4051,2026-09-09,D06,250000,UPI
+PM-4016,2026-09-02,S04,1850000,Cheque
+PM-4019,2026-08-31,S08,550000,UPI
+PM-4018,2026-08-25,S01,900000,UPI
+PM-4040,2026-08-22,D03,850000,NEFT
+PM-4030,2026-08-20,S08,1050000,Cheque
+PM-4025,2026-08-15,S03,1700000,UPI
+PM-4048,2026-08-14,S04,350000,Cheque
+PM-4059,2026-08-14,D05,1900000,UPI
+PM-4001,2026-08-12,S06,1700000,Cheque
+PM-4049,2026-08-10,D03,800000,NEFT
+PM-4058,2026-08-05,S06,100000,NEFT
+PM-4032,2026-08-04,D03,500000,NEFT
+PM-4047,2026-08-03,S07,100000,UPI
+PM-4038,2026-07-30,D05,600000,NEFT
+PM-4010,2026-07-28,S05,750000,Cheque
+PM-4004,2026-07-27,S02,500000,NEFT
+PM-4044,2026-07-27,S10,1400000,Cheque
+PM-4054,2026-07-27,C01,600000,UPI
+PM-4022,2026-07-24,D06,1050000,Cheque
+PM-4029,2026-07-23,S01,1800000,NEFT
+PM-4042,2026-07-15,D04,550000,UPI
+PM-4052,2026-07-15,S03,1750000,UPI
+PM-4028,2026-07-11,S01,1050000,NEFT
+PM-4017,2026-07-08,D01,900000,Cheque
+PM-4037,2026-07-08,S04,2000000,Cheque
+PM-4023,2026-07-07,D08,100000,Cheque
+</script>
+<script type="text/csv" id="sec">month,dist,sku,qty
+2026-07,D01,DM-110,9
+2026-07,D01,DM-103,15
+2026-07,D01,DM-111,14
+2026-07,D01,DM-101,47
+2026-08,D01,DM-103,9
+2026-08,D01,DM-106,10
+2026-08,D01,DM-112,16
+2026-08,D01,DM-101,52
+2026-09,D01,DM-111,55
+2026-09,D01,DM-112,10
+2026-09,D01,DM-101,12
+2026-09,D01,DM-102,45
+2026-10,D01,DM-106,56
+2026-10,D01,DM-104,53
+2026-10,D01,DM-109,32
+2026-10,D01,DM-102,14
+2026-11,D01,DM-104,10
+2026-11,D01,DM-112,10
+2026-11,D01,DM-111,59
+2026-11,D01,DM-102,56
+2026-07,D02,DM-111,14
+2026-07,D02,DM-102,16
+2026-07,D02,DM-105,14
+2026-07,D02,DM-108,58
+2026-08,D02,DM-111,29
+2026-08,D02,DM-104,35
+2026-08,D02,DM-105,24
+2026-08,D02,DM-106,9
+2026-09,D02,DM-106,53
+2026-09,D02,DM-105,56
+2026-09,D02,DM-111,31
+2026-09,D02,DM-101,28
+2026-10,D02,DM-110,47
+2026-10,D02,DM-109,55
+2026-10,D02,DM-108,9
+2026-10,D02,DM-105,58
+2026-11,D02,DM-107,57
+2026-11,D02,DM-101,14
+2026-11,D02,DM-112,30
+2026-11,D02,DM-109,38
+2026-07,D03,DM-112,53
+2026-07,D03,DM-101,60
+2026-07,D03,DM-109,13
+2026-07,D03,DM-104,44
+2026-08,D03,DM-105,41
+2026-08,D03,DM-103,20
+2026-08,D03,DM-107,26
+2026-08,D03,DM-101,56
+2026-09,D03,DM-101,14
+2026-09,D03,DM-112,39
+2026-09,D03,DM-106,52
+2026-09,D03,DM-108,58
+2026-10,D03,DM-103,40
+2026-10,D03,DM-108,24
+2026-10,D03,DM-110,44
+2026-10,D03,DM-106,18
+2026-11,D03,DM-105,18
+2026-11,D03,DM-104,15
+2026-11,D03,DM-111,48
+2026-11,D03,DM-108,57
+2026-07,D04,DM-102,48
+2026-07,D04,DM-108,28
+2026-07,D04,DM-109,30
+2026-07,D04,DM-112,14
+2026-08,D04,DM-107,49
+2026-08,D04,DM-112,9
+2026-08,D04,DM-102,31
+2026-08,D04,DM-111,21
+2026-09,D04,DM-105,40
+2026-09,D04,DM-112,18
+2026-09,D04,DM-107,32
+2026-09,D04,DM-109,48
+2026-10,D04,DM-104,46
+2026-10,D04,DM-108,56
+2026-10,D04,DM-103,52
+2026-10,D04,DM-109,56
+2026-11,D04,DM-110,45
+2026-11,D04,DM-111,28
+2026-11,D04,DM-101,41
+2026-11,D04,DM-106,17
+2026-07,D05,DM-108,18
+2026-07,D05,DM-111,37
+2026-07,D05,DM-109,36
+2026-07,D05,DM-106,52
+2026-08,D05,DM-105,29
+2026-08,D05,DM-110,37
+2026-08,D05,DM-104,49
+2026-08,D05,DM-103,52
+2026-09,D05,DM-104,27
+2026-09,D05,DM-109,56
+2026-09,D05,DM-112,53
+2026-09,D05,DM-105,60
+2026-10,D05,DM-110,54
+2026-10,D05,DM-103,28
+2026-10,D05,DM-111,46
+2026-10,D05,DM-104,41
+2026-11,D05,DM-106,20
+2026-11,D05,DM-103,24
+2026-11,D05,DM-104,54
+2026-11,D05,DM-112,14
+2026-07,D06,DM-103,32
+2026-07,D06,DM-111,17
+2026-07,D06,DM-102,17
+2026-07,D06,DM-104,58
+2026-08,D06,DM-105,20
+2026-08,D06,DM-112,14
+2026-08,D06,DM-107,48
+2026-08,D06,DM-111,14
+2026-09,D06,DM-105,10
+2026-09,D06,DM-104,8
+2026-09,D06,DM-107,33
+2026-09,D06,DM-108,58
+2026-10,D06,DM-107,37
+2026-10,D06,DM-104,9
+2026-10,D06,DM-109,17
+2026-10,D06,DM-105,24
+2026-07,D07,DM-110,35
+2026-07,D07,DM-107,52
+2026-07,D07,DM-101,44
+2026-07,D07,DM-104,45
+2026-08,D07,DM-112,50
+2026-08,D07,DM-111,54
+2026-08,D07,DM-107,49
+2026-08,D07,DM-104,57
+2026-09,D07,DM-111,49
+2026-09,D07,DM-110,15
+2026-09,D07,DM-104,37
+2026-09,D07,DM-103,35
+2026-10,D07,DM-106,23
+2026-10,D07,DM-105,58
+2026-10,D07,DM-102,33
+2026-10,D07,DM-107,53
+2026-07,D08,DM-112,35
+2026-07,D08,DM-111,38
+2026-07,D08,DM-103,37
+2026-07,D08,DM-105,9
+2026-08,D08,DM-110,49
+2026-08,D08,DM-107,28
+2026-08,D08,DM-109,57
+2026-08,D08,DM-103,8
+2026-09,D08,DM-107,24
+2026-09,D08,DM-108,42
+2026-09,D08,DM-102,21
+2026-09,D08,DM-101,18
+2026-10,D08,DM-112,14
+2026-10,D08,DM-104,44
+2026-10,D08,DM-109,37
+2026-10,D08,DM-106,42
+2026-11,D08,DM-104,48
+2026-11,D08,DM-108,58
+2026-11,D08,DM-109,31
+2026-11,D08,DM-101,41
+2026-12,D01,DM-101,15
+2026-12,D02,DM-101,18
+2026-12,D03,DM-101,19
+</script>
+<script type="text/csv" id="comps">id,date,partner,subject,type,status,owner
+CP-301,2026-11-28,D06,Shipment arrived two days late,Delivery,Resolved,Support
+CP-302,2026-11-18,D04,Scheme discount missing on invoice,Billing,Escalated,Support
+CP-303,2026-11-14,D02,Tablets discoloured in one strip,Product quality,Escalated,Quality / PV
+CP-304,2026-11-26,S05,Patient reported rash after use,Adverse event,Resolved,Quality / PV
+CP-305,2026-12-03,D01,Short supply of ORS sachets,Delivery,Open,Support
+CP-306,2026-11-21,S06,Request for updated product catalogue,Other,Escalated,Support
+CP-307,2026-11-16,S01,Credit note pending for expiry return,Billing,Open,Support
+CP-308,2026-11-27,S02,Damaged outer carton on arrival,Product quality,Resolved,Quality / PV
+</script>
+<script type="text/csv" id="pos">id,supplier,item,qty,eta,status
+PO-7001,Aarav Chemicals,Paracetamol API,7200,2026-12-06,Received
+PO-7002,Bluepeak Excipients,Microcrystalline cellulose,5500,2026-12-13,Received
+PO-7003,Pack Right Ltd,Aluminium foil,3200,2026-12-04,Received
+PO-7004,Zenith Labs,Azithromycin API,2100,2026-12-28,Open
+PO-7005,Pack Right Ltd,"Cartons, 10x10",1300,2026-12-24,Open
+PO-7006,Kalyani Glass,Amber bottles 100 ml,2900,2026-12-14,Open
+PO-7007,Aarav Chemicals,Metformin API,7600,2026-12-22,Open
+PO-7008,Bluepeak Excipients,Starch,3300,2026-12-25,Open
+</script>
+<script type="text/csv" id="prod">batch,sku,qty,mfg,exp,status
+B26-901,DM-101,1700,2026-11-28,2028-11-03,Released
+B26-902,DM-102,3400,2026-11-26,2028-11-03,Released
+B26-903,DM-103,2600,2026-11-21,2028-11-03,QC pending
+B26-904,DM-104,1600,2026-11-21,2028-11-03,QC pending
+B26-905,DM-105,3800,2026-11-28,2028-11-03,QC pending
+B26-906,DM-106,2200,2026-11-29,2028-11-03,Released
+B26-907,DM-107,3200,2026-11-23,2028-11-03,QC pending
+B26-908,DM-108,2400,2026-11-27,2028-11-03,Rejected
+</script>
+
+<script>
+const $=s=>document.querySelector(s),iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),TODAY=iso(new Date()),ST=['Submitted','Approved','Invoiced','Dispatched','Delivered'];
+function parse(t){const R=[];let r=[],c='',q=0;t=t.trim();for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=x}else if(x=='"')q=1;else if(x==','){r.push(c);c=''}else if(x=='\n'){r.push(c);R.push(r);r=[];c=''}else if(x!='\r')c+=x}r.push(c);R.push(r);const[h,...b]=R;return b.map(v=>Object.fromEntries(h.map((k,i)=>[k,v[i]])))}
+const D={ledger:[]};['products','partners','inv','orders','pays','sec','comps','pos','prod'].forEach(k=>D[k]=parse(document.getElementById(k).textContent));
+D.products.forEach(p=>p.ptr=+p.ptr);D.partners.forEach(p=>{p.credit=+p.credit;p.out=+p.out});[D.inv,D.pays,D.sec,D.prod,D.pos].forEach(a=>a.forEach(r=>{if(r.qty!=null)r.qty=+r.qty;if(r.amount!=null)r.amount=+r.amount}));
+D.orders.forEach(o=>o.items=o.items.split('|').map(x=>{const[s,q]=x.split(':');return{sku:s,qty:+q}}));
+const OFF=Math.round((Date.parse(TODAY)-Date.parse('2026-12-04'))/864e5),sd=d=>new Date(Date.parse(d)+OFF*864e5).toISOString().slice(0,10),CM=TODAY.slice(0,7),mAdd=(m,k)=>{const[y,x]=m.split('-').map(Number),n=y*12+x-1+k;return Math.floor(n/12)+'-'+String(n%12+1).padStart(2,'0')},MS=(+CM.slice(0,4)-2026)*12+(+CM.slice(5)-12),PM=mAdd(CM,-1),MN=(m,l)=>new Date(m+'-15').toLocaleString('en',{month:l||'short'});
+D.orders.forEach(o=>o.date=sd(o.date));D.pays.forEach(o=>o.date=sd(o.date));D.comps.forEach(o=>o.date=sd(o.date));D.pos.forEach(o=>o.eta=sd(o.eta));D.prod.forEach(o=>{o.mfg=sd(o.mfg);o.exp=sd(o.exp)});D.inv.forEach(o=>o.exp=sd(o.exp));D.sec.forEach(o=>o.month=mAdd(o.month,MS));
+const sk=s=>D.products.find(p=>p.sku==s),par=i=>D.partners.find(p=>p.id==i),oval=o=>o.items.reduce((a,i)=>a+i.qty*sk(i.sku).ptr,0);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),cr=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+' Cr':n>=1e5?'₹'+(n/1e5).toFixed(1)+' L':inr(n);
+const days=d=>Math.round((new Date(d)-new Date(TODAY))/864e5),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=n=>Math.round(n).toLocaleString('en-IN'),LOCS=[...new Set(D.inv.map(r=>r.loc))];
+const RO=[['director','Founder / Director'],['admin','Admin / Ops'],['cf:C01','C&F · '+par('C01').name],['dist:D01','Distributor · '+par('D01').name],['stk:S01','Stockist · '+par('S01').name]];
+$('#role').innerHTML=RO.map(r=>`<option value="${r[0]}">${esc(r[1])}</option>`).join('');
+let me={role:'director'},ofil='All',ifil={loc:'All',q:''};
+const NAV={director:['dashboard','orders','inventory','receivables','secondary','support','masters'],admin:['dashboard','orders','inventory','supply','receivables','secondary','support','masters'],cf:['dashboard','orders','inventory','support'],dist:['dashboard','orders','receivables','secondary','support'],stk:['dashboard','orders','receivables','support']};
+const TT={dashboard:'Dashboard',orders:'Orders',inventory:'Inventory',supply:'Procurement and production',receivables:'Receivables',secondary:'Secondary sales',support:'Support and complaints',masters:'Master data'};
+const CAN={approve:['admin'],invoice:['admin'],dispatch:['admin','cf'],deliver:['admin','cf','dist','stk']};
+const wh=()=>me.role=='cf'?par(me.id).wh:null,isP=()=>['dist','stk'].includes(me.role),isW=()=>['admin','cf'].includes(me.role);
+const mine=()=>D.orders.filter(o=>me.role=='cf'?o.loc==wh()||o.partner==me.id:isP()?o.partner==me.id:1);
+const invS=()=>D.inv.filter(r=>me.role=='cf'?r.loc==wh():1),chip=(t,k)=>`<span class="chip ${k}">${t}</span>`;
+const SC={Submitted:'in',Approved:'in',Invoiced:'wn',Dispatched:'wn',Delivered:'ok'};
+const T=(h,r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(c=>`<td${/^[+\-]?[₹\d,.]+( %| Cr| L)?$/.test(c)?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="9" class="mut">Nothing here yet.</td></tr>'}</tbody></table></div>`;
+function toast(t,e){const x=$('#t');x.textContent=t;x.className=e?'e':'';x.hidden=false;clearTimeout(toast.i);toast.i=setTimeout(()=>x.hidden=true,3800)}
+function closeM(){$('#m').hidden=true}
+function modal(h){$('#m').innerHTML=`<div class="mb">${h}</div>`;$('#m').hidden=false}
+function form(title,F,ok,btn='Submit'){modal(`<h3>${title}</h3><form>${F.map(f=>`<label>${f.l}${f.o?`<select name="${f.k}">${f.o.map(o=>{const[v,t]=Array.isArray(o)?o:[o,o];return`<option value="${esc(v)}">${esc(t)}</option>`}).join('')}</select>`:`<input name="${f.k}" type="${f.t||'text'}" value="${f.v??''}" required ${f.t=='number'?'min="1"':''}>`}</label>`).join('')}<div class="row"><button type="button" class="b g" onclick="closeM()">Cancel</button><button class="b">${btn}</button></div></form>`);
+$('#m form').onsubmit=e=>{e.preventDefault();ok(Object.fromEntries(new FormData(e.target)))}}
+const led=(loc,s,b,q,ref)=>D.ledger.unshift({d:TODAY,loc,s,b,q,ref});
+const live=(loc,s)=>D.inv.filter(r=>r.loc==loc&&r.sku==s&&r.qty>0&&days(r.exp)>0).sort((a,b)=>a.exp<b.exp?-1:1),avail=(loc,s)=>live(loc,s).reduce((a,r)=>a+r.qty,0);
+function take(loc,s,n,ref){const out=[];for(const r of live(loc,s)){if(n<=0)break;const t=Math.min(n,r.qty);r.qty-=t;n-=t;out.push({b:r.batch,e:r.exp,t});led(loc,s,r.batch,-t,ref)}return out}
+function put(loc,s,b,e,q,ref){let r=D.inv.find(x=>x.loc==loc&&x.sku==s&&x.batch==b);if(r)r.qty+=q;else D.inv.push({loc,sku:s,batch:b,exp:e,qty:q});led(loc,s,b,q,ref)}
+const stat=d=>d<=0?chip('Expired','bd'):d<=30?chip('Under 30 days','bd'):d<=90?chip('Near expiry','wn'):chip('OK','ok');
+function adv(id){const o=D.orders.find(x=>x.id==id),p=par(o.partner),v=oval(o),i=ST.indexOf(o.status);
+if(i==0&&p.out+v>p.credit)return toast(`Credit limit exceeded: ${p.name} would owe ${cr(p.out+v)} against a limit of ${cr(p.credit)}.`,1);
+if(i==1){for(const it of o.items){const a=avail(o.loc,it.sku);if(a<it.qty)return toast(`Short supply at ${o.loc}: ${sk(it.sku).name} needs ${it.qty}, available ${a}.`,1)}o.items.forEach(it=>take(o.loc,it.sku,it.qty,'Invoice for '+o.id));p.out+=v}
+o.status=ST[i+1];toast(`${o.id} is now ${o.status}.`);render()}
+function show(id){const o=D.orders.find(x=>x.id==id),p=par(o.partner);modal(`<h3>${o.id} · ${esc(p.name)}</h3><p class="mut">Ship from ${esc(o.loc)} · placed ${o.date} · ${chip(o.status,SC[o.status])}</p>${T(['Product','Qty (cases)','Rate','Amount'],o.items.map(i=>[esc(sk(i.sku).name),num(i.qty),inr(sk(i.sku).ptr),inr(i.qty*sk(i.sku).ptr)]))}<p><b>Order value ${inr(oval(o))}</b></p><div class="row"><button class="b g" onclick="closeM()">Close</button></div>`)}
+const bars=d=>{const m=Math.max(...d.flatMap(x=>[x.a,x.b]))||1,W=600,H=210,bw=20,p=H-50;return`<svg viewBox="0 0 ${W} ${H}" class="ch" role="img" aria-label="Primary and secondary sales by month">${[0,.5,1].map(f=>`<line x1="48" x2="${W}" y1="${20+p*(1-f)}" y2="${20+p*(1-f)}" class="gl"/><text x="44" y="${24+p*(1-f)}" class="ax" text-anchor="end">${cr(m*f)}</text>`).join('')}${d.map((x,i)=>{const c=48+(i+.5)*(W-48)/d.length,a=p*x.a/m,b=p*x.b/m;return`<rect x="${c-bw-1}" y="${H-30-a}" width="${bw}" height="${a}" class="ba"/><rect x="${c+1}" y="${H-30-b}" width="${bw}" height="${b}" class="bb"/><text x="${c}" y="${H-10}" class="ax" text-anchor="middle">${x.l}</text>`}).join('')}</svg>`};
+const PG={};
+PG.dashboard=()=>{const R=me.role,O=mine(),op=O.filter(o=>o.status!='Delivered'),inv=invS(),sv=a=>a.reduce((s,r)=>s+r.qty*sk(r.sku).ptr,0),ex=inv.filter(r=>days(r.exp)<=90&&days(r.exp)>0),
+s30=O.filter(o=>ST.indexOf(o.status)>1&&days(o.date)>=-30),p=isP()?par(me.id):null,dists=D.partners.filter(x=>x.type=='Distributor'),rep=new Set(D.sec.filter(r=>r.month==PM).map(r=>r.dist)).size;
+const K=R=='cf'?[['Orders to ship',O.filter(o=>o.loc==wh()&&ST.indexOf(o.status)<4).length],['Stock value at your warehouse',cr(sv(inv))],['Expiry exposure (90 days)',cr(sv(ex))],['Orders delivered, 30 days',O.filter(o=>o.status=='Delivered'&&days(o.date)>=-30).length]]:isP()?[['Open orders',op.length],['Outstanding',cr(p.out)],['Credit available',cr(Math.max(0,p.credit-p.out))],['Purchases, 30 days',cr(s30.reduce((a,o)=>a+oval(o),0))]]:
+[['Invoiced sales, 30 days',cr(s30.reduce((a,o)=>a+oval(o),0))],['Open orders',op.length+' · '+cr(op.reduce((a,o)=>a+oval(o),0))],['Stock value',cr(sv(inv))],['Expiry exposure (90 days)',cr(sv(ex))],['Receivables',cr(D.partners.reduce((a,x)=>a+x.out,0))],['Distributors reporting sales',Math.round(100*rep/dists.length)+'%']];
+let h=`<p class="mut">Data as of ${new Date(TODAY).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}, 09:00. Secondary sales: ${rep} of ${dists.length} distributors reported for ${MN(PM,'long')}, so those figures are incomplete.</p><div class="kp">${K.map(k=>`<div class="k"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}</div>`;
+if(!isP()&&R!='cf'){const M=[5,4,3,2,1,0].map(k=>mAdd(CM,-k)),d=M.map(m=>({l:MN(m),a:O.filter(o=>ST.indexOf(o.status)>1&&o.date.slice(0,7)==m).reduce((a,o)=>a+oval(o),0),b:D.sec.filter(r=>r.month==m).reduce((a,r)=>a+r.qty*sk(r.sku).ptr,0)}));
+h+=`<div class="g2"><div class="card"><h3>Primary vs secondary sales by month</h3><div class="lg"><span><i style="background:var(--b1)"></i>Primary (Pharma’s to channel)</span><span><i style="background:var(--b2)"></i>Secondary (reported by distributors)</span></div>${bars(d)}</div>
+<div class="card"><h3>C&amp;F performance</h3>${T(['C&amp;F','Stock','Open orders','Expiry risk'],D.partners.filter(x=>x.type=='C&F').map(c=>{const r=D.inv.filter(x=>x.loc==c.wh);return[esc(c.name),cr(sv(r)),D.orders.filter(o=>o.loc==c.wh&&o.status!='Delivered').length,cr(sv(r.filter(x=>days(x.exp)<=90&&days(x.exp)>0)))]}))}</div></div>`}
+h+=`<div class="card"><h3>${isP()?'Your recent orders':'Recent orders'}</h3>${T(['Order','Date','Partner','Value','Status'],O.sort((a,b)=>a.date<b.date?1:-1).slice(0,7).map(o=>[`<a href="#orders" onclick="show('${o.id}');return false">${o.id}</a>`,o.date,esc(par(o.partner).name),inr(oval(o)),chip(o.status,SC[o.status])]))}</div>`;
+return h};
+function newOrder(){const A=me.role=='admin',ps=D.partners.filter(x=>x.type!='C&F'||A);const src=A?'Plant – Kolkata':par(me.id).src,opt=[['','None']].concat(D.products.map(p=>[p.sku,`${p.name} (${num(avail(src,p.sku))} in stock)`]));
+form('New order',[...(A?[{k:'p',l:'Partner',o:D.partners.map(x=>[x.id,x.name+' · '+x.type])}]:[]),{k:'s1',l:'Product 1',o:opt.slice(1)},{k:'q1',l:'Cases',t:'number'},{k:'s2',l:'Product 2 (optional)',o:opt},{k:'q2',l:'Cases',t:'number',v:1}],f=>{const pid=A?f.p:me.id,p=par(pid),items=[{sku:f.s1,qty:+f.q1}];if(f.s2)items.push({sku:f.s2,qty:+f.q2});
+const o={id:'SO-'+(1000+D.orders.length+1),date:TODAY,partner:pid,loc:p.src,status:'Submitted',items};D.orders.push(o);closeM();toast(`${o.id} submitted for ${cr(oval(o))}. Availability at ${p.src} is checked at invoicing.`);location.hash='#orders';render()})}
+PG.orders=()=>{let O=mine().sort((a,b)=>a.date<b.date?1:-1);if(ofil!='All')O=O.filter(o=>o.status==ofil);
+const act=o=>{const i=ST.indexOf(o.status);if(i>3)return'';const k=['approve','invoice','dispatch','deliver'][i];return CAN[k].includes(me.role)?`<button class="b s" onclick="adv('${o.id}')">${['Approve','Invoice and allocate','Dispatch','Confirm delivery'][i]}</button>`:''};
+return`<div class="bar">${['All',...ST].map(s=>`<button class="pill ${s==ofil?'on':''}" onclick="ofil='${s}';render()">${s}</button>`).join('')}<span class="sp"></span>${me.role!='director'?'<button class="b" onclick="newOrder()">New order</button>':''}</div><div class="card">${T(['Order','Date','Partner','Ship from','Value','Status',''],O.map(o=>[`<a href="#orders" onclick="show('${o.id}');return false">${o.id}</a>`,o.date,esc(par(o.partner).name),esc(o.loc),inr(oval(o)),chip(o.status,SC[o.status]),act(o)]))}</div><p class="ft">Flow: Submitted, credit check and approval, FEFO allocation and invoice, dispatch, delivery confirmed.</p>`};
+const locOpts=()=>me.role=='cf'?[wh()]:LOCS,skuOpts=()=>D.products.map(p=>[p.sku,p.name]);
+function recv(){form('Receive stock',[{k:'l',l:'Location',o:locOpts()},{k:'s',l:'Product',o:skuOpts()},{k:'b',l:'Batch number'},{k:'e',l:'Expiry date',t:'date'},{k:'q',l:'Quantity (cases)',t:'number'}],f=>{put(f.l,f.s,f.b,f.e,+f.q,'Receipt');closeM();toast('Stock received and logged in the ledger.');render()})}
+function xfer(){form('Transfer stock (FEFO)',[{k:'a',l:'From',o:locOpts()},{k:'z',l:'To',o:LOCS},{k:'s',l:'Product',o:skuOpts()},{k:'q',l:'Quantity (cases)',t:'number'}],f=>{if(f.a==f.z)return toast('Choose two different locations.',1);const a=avail(f.a,f.s);if(a<+f.q)return toast(`Only ${num(a)} cases of unexpired stock available at ${f.a}.`,1);
+const m=take(f.a,f.s,+f.q,'Transfer to '+f.z);m.forEach(x=>put(f.z,f.s,x.b,x.e,x.t,'Transfer from '+f.a));closeM();toast('Transfer posted, batches and expiry preserved.');render()})}
+function adj(){form('Stock adjustment',[{k:'r',l:'Batch',o:invS().map((r,i)=>[D.inv.indexOf(r),`${sk(r.sku).name} · ${r.batch} · ${r.loc} (${r.qty})`])},{k:'d',l:'Change in cases (negative to reduce)',t:'number'},{k:'w',l:'Reason',o:['Cycle count difference','Damage','Expiry write-off','Sample']}],f=>{const r=D.inv[+f.r],d=+f.d;if(r.qty+d<0)return toast('Adjustment would make stock negative.',1);r.qty+=d;led(r.loc,r.sku,r.batch,d,'Adjustment: '+f.w);closeM();toast('Adjustment recorded and awaiting audit review.');render()})}
+function imp(el){const f=el.files[0];if(!f)return;f.text().then(t=>{const R=parse(t);let n=0;R.forEach(r=>{if(sk(r.sku)&&LOCS.includes(r.loc)&&+r.qty>0&&r.batch&&r.exp){put(r.loc,r.sku,r.batch,r.exp,+r.qty,'CSV import');n++}});toast(n?`Imported ${n} of ${R.length} rows from ${f.name}.`:'No valid rows. Expected columns: loc, sku, batch, exp, qty.',!n);render()})}
+PG.inventory=()=>{let I=invS().filter(r=>(ifil.loc=='All'||r.loc==ifil.loc)&&(sk(r.sku).name+r.batch).toLowerCase().includes(ifil.q.toLowerCase())).sort((a,b)=>a.exp<b.exp?-1:1);
+const ls=me.role=='cf'?[wh()]:LOCS;
+return`<div class="kp">${ls.map(l=>{const r=D.inv.filter(x=>x.loc==l);return`<div class="k"><span>${esc(l)}</span><b>${cr(r.reduce((a,x)=>a+x.qty*sk(x.sku).ptr,0))}</b><em>${new Set(r.filter(x=>x.qty>0).map(x=>x.sku)).size} products · ${r.filter(x=>days(x.exp)<=90&&x.qty>0).length} batches near expiry</em></div>`}).join('')}</div>
+<div class="bar"><select onchange="ifil.loc=this.value;render()" aria-label="Location"><option>All</option>${ls.map(l=>`<option ${l==ifil.loc?'selected':''}>${esc(l)}</option>`).join('')}</select><input type="search" placeholder="Search product or batch" value="${esc(ifil.q)}" onchange="ifil.q=this.value;render()"><span class="sp"></span>${isW()?`<button class="b g" onclick="$('#f').click()">Import CSV</button><input id="f" type="file" accept=".csv" hidden onchange="imp(this)"><button class="b g" onclick="adj()">Adjust</button><button class="b g" onclick="xfer()">Transfer</button><button class="b" onclick="recv()">Receive stock</button>`:''}</div>
+<div class="card"><h3>Stock by location, batch and expiry (earliest expiry first)</h3>${T(['Product','Location','Batch','Expiry','Days left','Cases','Value','Status'],I.map(r=>[esc(sk(r.sku).name),esc(r.loc),r.batch,r.exp,String(days(r.exp)),num(r.qty),cr(r.qty*sk(r.sku).ptr),stat(days(r.exp))]))}</div>
+<div class="card" style="margin-top:14px"><h3>Stock ledger (this session)</h3>${T(['Date','Location','Product','Batch','Cases','Reference'],D.ledger.slice(0,10).map(l=>[l.d,esc(l.loc),esc(sk(l.s).name),l.b,(l.q>0?'+':'')+num(l.q),esc(l.ref)]))}</div>`};
+function pay(id){const A=!id;form('Record payment',[...(A?[{k:'p',l:'Partner',o:D.partners.map(x=>[x.id,x.name+' · '+cr(x.out)+' due'])}]:[]),{k:'a',l:'Amount (₹)',t:'number'},{k:'m',l:'Mode',o:['NEFT','UPI','Cheque']}],f=>{const p=par(id||f.p);if(+f.a>p.out)return toast(`Payment exceeds the ${inr(p.out)} outstanding.`,1);p.out-=+f.a;D.pays.unshift({id:'PM-'+(5000+D.pays.length),date:TODAY,partner:p.id,amount:+f.a,mode:f.m});closeM();toast(`Payment of ${inr(+f.a)} allocated to ${p.name}.`);render()})}
+PG.receivables=()=>{const P=isP()?[par(me.id)]:D.partners,u=p=>Math.round(100*p.out/p.credit);
+return`<div class="bar"><span class="mut">Credit limits are checked automatically when an order is approved.</span><span class="sp"></span>${me.role=='admin'?'<button class="b" onclick="pay()">Record payment</button>':''}</div><div class="card">${T(['Partner','Type','Credit limit','Outstanding','Utilisation',''],P.map(p=>[esc(p.name),p.type,cr(p.credit),cr(p.out),`<div class="meter" title="${u(p)}%"><i style="width:${Math.min(100,u(p))}%;background:var(--${u(p)>=95?'bd':u(p)>=80?'wn':'ac'})"></i></div>${u(p)}% ${u(p)>=95?chip('At limit','bd'):u(p)>=80?chip('High','wn'):''}`,me.role=='admin'?`<button class="b s g" onclick="pay('${p.id}')">Receive</button>`:'']))}</div>
+<div class="card" style="margin-top:14px"><h3>Payments received</h3>${T(['Ref','Date','Partner','Mode','Amount'],D.pays.filter(x=>!isP()||x.partner==me.id).slice(0,12).map(x=>[x.id,x.date,esc(par(x.partner).name),x.mode,inr(x.amount)]))}</div>`};
+function sales(){form('Report secondary sales',[{k:'s',l:'Product',o:skuOpts()},{k:'q',l:'Cases sold this month',t:'number'}],f=>{D.sec.push({month:CM,dist:me.id,sku:f.s,qty:+f.q});closeM();toast('Sales reported. Your reporting status for December is now up to date.');render()})}
+PG.secondary=()=>{if(me.role=='dist'){const S=D.sec.filter(r=>r.dist==me.id).reverse();return`<div class="bar"><span class="mut">Report what you sold to stockists and retailers each month.</span><span class="sp"></span><button class="b" onclick="sales()">Report sales</button></div><div class="card">${T(['Month','Product','Cases','Value'],S.slice(0,15).map(r=>[r.month,esc(sk(r.sku).name),num(r.qty),inr(r.qty*sk(r.sku).ptr)]))}</div>`}
+const ds=D.partners.filter(x=>x.type=='Distributor');return`<div class="bar"><span class="mut">Coverage shows who has reported. Dashboards label secondary sales incomplete until coverage is consistent.</span></div><div class="card">${T(['Distributor','City','Last month reported','Cases, last report','Status'],ds.map(d=>{const r=D.sec.filter(x=>x.dist==d.id),lm=r.map(x=>x.month).sort().pop(),q=r.filter(x=>x.month==lm).reduce((a,x)=>a+x.qty,0);return[esc(d.name),d.city,lm||'-',num(q),lm>=PM?chip('Reporting','ok'):chip('Overdue','bd')]}))}</div>`};
+PG.supply=()=>`<div class="card"><h3>Purchase orders</h3>${T(['PO','Supplier','Item','Qty','ETA','Status',''],D.pos.map(p=>[p.id,esc(p.supplier),esc(p.item),num(p.qty),p.eta,chip(p.status,p.status=='Received'?'ok':'wn'),p.status=='Open'?`<button class="b s" onclick="grn('${p.id}')">Receive goods</button>`:'']))}</div>
+<div class="card" style="margin-top:14px"><h3>Production batches and QC release</h3>${T(['Batch','Product','Cases','Mfg date','Status',''],D.prod.map(b=>[b.batch,esc(sk(b.sku).name),num(b.qty),b.mfg,chip(b.status,b.status=='Released'?'ok':b.status=='Rejected'?'bd':'wn'),b.status=='QC pending'?`<button class="b s" onclick="qc('${b.batch}',1)">Release</button> <button class="b s g" onclick="qc('${b.batch}',0)">Reject</button>`:'']))}</div>`;
+function grn(id){D.pos.find(p=>p.id==id).status='Received';toast(id+' goods received and sent to QC sampling.');render()}
+function qc(b,ok){const x=D.prod.find(r=>r.batch==b);x.status=ok?'Released':'Rejected';if(ok)put('Plant – Kolkata',x.sku,x.batch,x.exp,x.qty,'QC release');toast(ok?`${b} released: ${num(x.qty)} cases added to Plant stock.`:`${b} rejected and blocked from stock.`,!ok);render()}
+const CT=['Delivery','Billing','Product quality','Adverse event','Other'];
+function cmp(){form('New complaint',[...(me.role=='admin'?[{k:'p',l:'Partner',o:D.partners.map(x=>[x.id,x.name])}]:[]),{k:'t',l:'Type',o:CT},{k:'s',l:'Subject'}],f=>{const q=['Product quality','Adverse event'].includes(f.t);D.comps.unshift({id:'CP-'+(300+D.comps.length),date:TODAY,partner:me.role=='admin'?f.p:me.id,subject:f.s,type:f.t,status:'Open',owner:q?'Quality / PV':'Support'});closeM();toast(q?'Logged and routed to the quality and pharmacovigilance process.':'Complaint logged and assigned to Support.');render()})}
+function cst(id,s){D.comps.find(c=>c.id==id).status=s;toast(id+' marked '+s+'.');render()}
+PG.support=()=>{const C=D.comps.filter(c=>!isP()||c.partner==me.id);return`<div class="bar"><span class="mut">Quality complaints and possible adverse events are routed to Quality / PV, not handled as normal chat.</span><span class="sp"></span>${me.role!='director'?'<button class="b" onclick="cmp()">New complaint</button>':''}</div><div class="card">${T(['Ref','Date','Partner','Type','Subject','Owner','Status',''],C.map(c=>[c.id,c.date,esc(par(c.partner).name),['Product quality','Adverse event'].includes(c.type)?chip(c.type,'bd'):c.type,esc(c.subject),c.owner,chip(c.status,c.status=='Resolved'?'ok':c.status=='Escalated'?'bd':'wn'),me.role=='admin'&&c.status!='Resolved'?`<button class="b s g" onclick="cst('${c.id}','Escalated')">Escalate</button> <button class="b s" onclick="cst('${c.id}','Resolved')">Resolve</button>`:'']))}</div>`};
+function addP(){form('Add partner',[{k:'n',l:'Name'},{k:'t',l:'Type',o:['Distributor','Stockist']},{k:'c',l:'City'},{k:'s',l:'Supplied from',o:LOCS.slice(1)},{k:'l',l:'Credit limit (₹)',t:'number'}],f=>{D.partners.push({id:(f.t=='Distributor'?'D':'S')+(50+D.partners.length),name:f.n,type:f.t,city:f.c,src:f.s,wh:'',credit:+f.l,out:0});closeM();toast(f.n+' added to partner master.');render()})}
+PG.masters=()=>`<div class="bar"><span class="mut">Single source of truth for partners and products.</span><span class="sp"></span>${me.role=='admin'?'<button class="b" onclick="addP()">Add partner</button>':''}</div><div class="card"><h3>Partners (${D.partners.length})</h3>${T(['ID','Name','Type','City','Supplied from','Credit limit'],D.partners.map(p=>[p.id,esc(p.name),p.type,p.city,esc(p.src),cr(p.credit)]))}</div><div class="card" style="margin-top:14px"><h3>Products (${D.products.length})</h3>${T(['SKU','Product','Category','Pack','Rate per case','GST'],D.products.map(p=>[p.sku,esc(p.name),p.category,p.pack,inr(p.ptr),p.gst+'%']))}</div>`;
+function render(){const nav=NAV[me.role],pg=nav.includes(location.hash.slice(1))?location.hash.slice(1):'dashboard';$('#nav').innerHTML=nav.map(n=>`<a href="#${n}" class="${n==pg?'on':''}">${TT[n]}</a>`).join('');$('#h').textContent=TT[pg];$('#main').innerHTML=PG[pg]()+'<p class="ft">Demo with illustrative dummy data loaded from CSV. Changes live in this browser session only.</p>'}
+$('#role').onchange=e=>{const[r,i]=e.target.value.split(':');me={role:r,id:i};ofil='All';ifil={loc:'All',q:''};location.hash='#dashboard';render()};
+addEventListener('hashchange',render);addEventListener('keydown',e=>{if(e.key=='Escape')closeM()});render();
+</script></body></html>
